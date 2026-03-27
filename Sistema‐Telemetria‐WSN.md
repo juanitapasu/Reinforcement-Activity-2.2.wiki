@@ -13,6 +13,22 @@ El monitoreo de material particulado de 2.5 micras (PM2.5) es una prioridad de s
 
 ---
 
+### 1.3 Justificación
+
+La contaminación del aire por partículas PM2.5 representa un riesgo significativo para la salud humana, especialmente en zonas urbanas. La implementación de sistemas de monitoreo en tiempo real permite la toma de decisiones informadas y la generación de alertas tempranas.
+
+El uso de redes de sensores inalámbricos (WSN) reduce costos de infraestructura, mejora la escalabilidad del sistema y permite el despliegue en múltiples ubicaciones de forma eficiente.
+### 1.4 Objetivos
+
+**Objetivo General:**
+Diseñar un sistema de telemetría basado en WSN para el monitoreo de la calidad del aire (PM2.5).
+
+**Objetivos Específicos:**
+- Implementar comunicación eficiente usando MQTT.
+- Simular la red en Cisco Packet Tracer.
+- Validar la transmisión de datos en tiempo real.
+- Analizar el comportamiento del sistema bajo condiciones simuladas.
+
 ## 2. DISEÑO DE LA CONECTIVIDAD (PASO 1)
 
 ### 2.1 Investigación de Protocolos (Estado del Arte)
@@ -27,6 +43,33 @@ La solución se basa en una arquitectura de tres capas:
 1. **Capa de Percepción:** Sensores PM2.5 y MCUs (Publishers).
 2. **Capa de Red:** Gateway que conecta la WSN con el Broker.
 3. **Capa de Aplicación:** Broker MQTT + Laptop (Subscriber).
+
+Ejemplo de topic:
+air/pm25/nodo1 
+Ventajas de MQTT:
+- Bajo consumo de ancho de banda
+- Alta eficiencia energética
+- Ideal para IoT
+- Comunicación desacoplada
+
+### 2.3 Funcionamiento del Protocolo MQTT
+
+MQTT funciona bajo un modelo de publicación/suscripción donde:
+
+- **Publisher:** Dispositivo que envía datos (MCU).
+- **Broker:** Servidor que gestiona los mensajes.
+- **Subscriber:** Cliente que recibe los datos.
+
+
+### 2.4 Flujo de Datos del Sistema
+
+1. El sensor mide la concentración de PM2.5.
+2. El MCU procesa la señal.
+3. El MCU publica el dato al Broker MQTT.
+4. El Broker distribuye la información.
+5. La Laptop recibe y visualiza los datos.
+
+Este flujo garantiza transmisión eficiente y en tiempo real.
 
 ---
 
@@ -48,8 +91,20 @@ La solución se basa en una arquitectura de tres capas:
 
 > **Nota:** Insertar aquí capturas de pantalla.
 
+### 3.3 Pruebas Adicionales
+
+- **Prueba de latencia:** Se verificó el tiempo de respuesta del envío de datos.
+- **Prueba de estabilidad:** Se evaluó la conexión continua entre nodos.
+- **Prueba de pérdida de paquetes:** Se comprobó la integridad de los datos transmitidos.
+
 ---
 
+## 4. CONCLUSIONES
+
+- MQTT es un protocolo eficiente para sistemas IoT.
+- La arquitectura en capas mejora la organización del sistema.
+- La simulación en Packet Tracer valida la viabilidad del diseño.
+- El sistema permite monitoreo en tiempo real con bajo consumo de recursos.
 ## 4. ANEXO: ACTA DE REUNIÓN (PASO 3)
 
 | Sesión | Participantes | Temas | Acuerdos |
