@@ -1,123 +1,172 @@
-# WIKI: SISTEMA DE TELEMETRÍA WSN PARA EL MONITOREO DE CALIDAD DEL AIRE (PM2.5)
+# SISTEMA DE TELEMETRÍA WSN PARA EL MONITOREO DE CALIDAD DEL AIRE (PM2.5)
+
+**Autores:**
+- Juanita Parra Suarez – ID: 0000325708  
+- Alejandro Parra Galvis – ID: 0000322607  
 
 ---
 
-## 1. INTRODUCCIÓN Y ROLES
+## 1. INTRODUCCIÓN
 
-### 1.1 Contexto del Desafío
-El monitoreo de material particulado de 2.5 micras (PM2.5) es una prioridad de salud pública, dado que estas partículas pueden penetrar profundamente en el sistema respiratorio [1]. Este proyecto diseña una infraestructura de red robusta para capturar, transmitir y visualizar estos datos mediante nodos inteligentes y protocolos de baja latencia.
+### 1.1 Contexto del Problema
+El monitoreo de la calidad del aire es un aspecto fundamental para la salud pública, especialmente en lo relacionado con partículas finas PM2.5, las cuales pueden ingresar al sistema respiratorio y causar enfermedades graves.
 
-### 1.2 Equipo de Trabajo (Acta de Roles)
-* **Juanita Parra:** Líder de Arquitectura. Responsable del diseño de la red y documentación técnica.
-* **Alejandro Parra:** Ingeniero de Implementación. Responsable de la simulación en Packet Tracer y programación de MCUs.
+En este proyecto se propone el diseño e implementación de un sistema de telemetría basado en redes de sensores inalámbricos (WSN), capaz de capturar, transmitir y visualizar datos ambientales en tiempo real.
 
 ---
 
-### 1.3 Justificación
+### 1.2 Justificación
+El uso de tecnologías IoT permite implementar soluciones escalables y de bajo costo para el monitoreo ambiental. En particular, el uso de protocolos ligeros como MQTT optimiza el consumo de recursos y mejora la eficiencia en la transmisión de datos.
 
-La contaminación del aire por partículas PM2.5 representa un riesgo significativo para la salud humana, especialmente en zonas urbanas. La implementación de sistemas de monitoreo en tiempo real permite la toma de decisiones informadas y la generación de alertas tempranas.
+---
 
-El uso de redes de sensores inalámbricos (WSN) reduce costos de infraestructura, mejora la escalabilidad del sistema y permite el despliegue en múltiples ubicaciones de forma eficiente.
-### 1.4 Objetivos
+### 1.3 Objetivos
 
 **Objetivo General:**
-Diseñar un sistema de telemetría basado en WSN para el monitoreo de la calidad del aire (PM2.5).
+Diseñar un sistema de telemetría basado en WSN para el monitoreo de calidad del aire.
 
 **Objetivos Específicos:**
-- Implementar comunicación eficiente usando MQTT.
+- Implementar comunicación eficiente mediante MQTT.
 - Simular la red en Cisco Packet Tracer.
 - Validar la transmisión de datos en tiempo real.
-- Analizar el comportamiento del sistema bajo condiciones simuladas.
-
-## 2. DISEÑO DE LA CONECTIVIDAD (PASO 1)
-
-### 2.1 Investigación de Protocolos (Estado del Arte)
-Se investigaron protocolos estándar para garantizar una solución de ingeniería óptima según los requisitos del ecosistema IoT:
-
-* **HTTP/REST:** Descartado por su alta latencia y el tamaño excesivo de los encabezados (overhead).
-* **MQTT (Message Queuing Telemetry Transport):** **Seleccionado.** Usa modelo publicación/suscripción, bajo consumo de ancho de banda y energía.
-
-### 2.2 Arquitectura y Ecosistema IoT
-La solución se basa en una arquitectura de tres capas:
-
-1. **Capa de Percepción:** Sensores PM2.5 y MCUs (Publishers).
-2. **Capa de Red:** Gateway que conecta la WSN con el Broker.
-3. **Capa de Aplicación:** Broker MQTT + Laptop (Subscriber).
-
-Ejemplo de topic:
-air/pm25/nodo1 
-Ventajas de MQTT:
-- Bajo consumo de ancho de banda
-- Alta eficiencia energética
-- Ideal para IoT
-- Comunicación desacoplada
-
-### 2.3 Funcionamiento del Protocolo MQTT
-
-MQTT funciona bajo un modelo de publicación/suscripción donde:
-
-- **Publisher:** Dispositivo que envía datos (MCU).
-- **Broker:** Servidor que gestiona los mensajes.
-- **Subscriber:** Cliente que recibe los datos.
-
-
-### 2.4 Flujo de Datos del Sistema
-
-1. El sensor mide la concentración de PM2.5.
-2. El MCU procesa la señal.
-3. El MCU publica el dato al Broker MQTT.
-4. El Broker distribuye la información.
-5. La Laptop recibe y visualiza los datos.
-
-Este flujo garantiza transmisión eficiente y en tiempo real.
+- Analizar el comportamiento del sistema.
 
 ---
 
-## 3. PROCESO DE VALIDACIÓN (PASO 2)
+### 1.4 Roles del Equipo
 
-### 3.1 Implementación en Cisco Packet Tracer
-
-| Dispositivo | Interfaz | Dirección IP | Gateway | Función |
-|------------|---------|-------------|---------|--------|
-| Broker Server | FE 0 | 192.168.1.10 | --- | Broker |
-| Gateway | Wireless | 192.168.1.1 | --- | Acceso IoT |
-| Laptop | Wireless | 192.168.1.11 | 192.168.1.1 | Subscriber |
-| MCU_Sensor | Wireless | 192.168.1.12 | 192.168.1.1 | Publisher |
-
-### 3.2 Evidencia de funcionamiento
-
-* **Ping exitoso** entre laptop y servidor.
-* **Mensajes MQTT** enviados desde el MCU al Broker.
-
-> **Nota:** Insertar aquí capturas de pantalla.
-
-### 3.3 Pruebas Adicionales
-
-- **Prueba de latencia:** Se verificó el tiempo de respuesta del envío de datos.
-- **Prueba de estabilidad:** Se evaluó la conexión continua entre nodos.
-- **Prueba de pérdida de paquetes:** Se comprobó la integridad de los datos transmitidos.
+- **Juanita Parra Suarez:** Diseño de arquitectura y documentación.
+- **Alejandro Parra Galvis:** Implementación, simulación y configuración de dispositivos.
 
 ---
 
-## 4. CONCLUSIONES
+## 2. DISEÑO DEL SISTEMA
 
-- MQTT es un protocolo eficiente para sistemas IoT.
-- La arquitectura en capas mejora la organización del sistema.
-- La simulación en Packet Tracer valida la viabilidad del diseño.
-- El sistema permite monitoreo en tiempo real con bajo consumo de recursos.
-## 4. ANEXO: ACTA DE REUNIÓN (PASO 3)
+### 2.1 Arquitectura IoT
 
-| Sesión | Participantes | Temas | Acuerdos |
-|--------|-------------|------|---------|
-| 25/03 | Juanita & Alejo | Análisis | Uso de MQTT |
-| 26/03 | Juanita & Alejo | Programación | División de tareas |
-| 27/03 | Juanita & Alejo | Validación | Entrega final |
+El sistema está basado en una arquitectura de tres capas:
+
+1. **Capa de Percepción:**
+   Sensores de temperatura, humo (PM2.5 simulado) y humedad conectados a microcontroladores (MCU).
+
+2. **Capa de Red:**
+   Gateway IoT y routers encargados de transmitir la información hacia el servidor.
+
+3. **Capa de Aplicación:**
+   Servidor que actúa como Broker MQTT y una laptop como cliente suscriptor.
 
 ---
 
-## 5. REFERENCIAS
+### 2.2 Protocolo de Comunicación
 
-[1] WHO, "Air pollution", 2024.  
-[2] Hanes et al., *IoT Fundamentals*, Cisco Press, 2017.  
-[3] OASIS, "MQTT 3.1.1", 2014.  
-[4] IEEE Std 2413-2019.
+Se seleccionó **MQTT (Message Queuing Telemetry Transport)** debido a:
+
+- Bajo consumo de ancho de banda  
+- Arquitectura publicación/suscripción  
+- Alta eficiencia en entornos IoT  
+
+Se descartó HTTP debido a su alto overhead.
+
+---
+
+### 2.3 Funcionamiento del Sistema
+
+El sistema opera de la siguiente manera:
+
+1. Los sensores capturan datos ambientales (temperatura, humedad, humo).
+2. Los datos son enviados al MCU.
+3. El MCU actúa como **Publisher MQTT**.
+4. Los datos son enviados al Broker MQTT alojado en el servidor.
+5. La laptop actúa como **Subscriber**, recibiendo los datos en tiempo real.
+
+Ejemplo de tópico MQTT:
+
+
+
+
+---
+
+### 2.4 Flujo de Datos
+
+1. Sensor → MCU  
+2. MCU → Gateway IoT  
+3. Gateway → Router → Internet (simulado)  
+4. Internet → Servidor (Broker MQTT)  
+5. Servidor → Laptop (Subscriber)  
+
+---
+
+## 3. IMPLEMENTACIÓN Y SIMULACIÓN
+
+### 3.1 Topología de Red
+
+> **Nota:** Insertar aquí la imagen de la simulación de Packet Tracer.
+
+---
+
+### 3.2 Configuración de Red
+
+| Dispositivo | IP | Función |
+|------------|----|--------|
+| Server | 192.168.1.10 | Broker MQTT |
+| Gateway | 192.168.1.1 | Acceso IoT |
+| Laptop | 192.168.1.11 | Subscriber |
+| MCU | 192.168.1.12 | Publisher |
+
+---
+
+### 3.3 Validación del Sistema
+
+Se realizaron las siguientes pruebas:
+
+- **Prueba de conectividad:** Ping exitoso entre dispositivos.
+- **Prueba de comunicación MQTT:** Envío y recepción correcta de datos.
+- **Prueba de estabilidad:** Conexión continua sin pérdidas.
+
+---
+
+### 3.4 Evidencia de Funcionamiento
+
+- Recepción de datos en tiempo real en la laptop.
+- Transmisión continua desde los sensores.
+- Comunicación estable mediante MQTT.
+
+---
+
+## 4. ANÁLISIS DE RESULTADOS
+
+El sistema demuestra que:
+
+- MQTT es altamente eficiente para IoT.
+- La arquitectura WSN permite escalabilidad.
+- La simulación valida la viabilidad del diseño.
+
+---
+
+## 5. CONCLUSIONES
+
+- Se logró implementar un sistema funcional de monitoreo.
+- MQTT permite transmisión eficiente y en tiempo real.
+- La simulación confirma la correcta integración de sensores y red.
+- El sistema puede ser implementado en escenarios reales.
+
+---
+
+## 6. TRABAJO FUTURO
+
+- Implementación en hardware real (ESP32, Arduino).
+- Integración con plataformas cloud.
+- Desarrollo de aplicación móvil.
+- Inclusión de más sensores ambientales.
+
+---
+
+## 7. REFERENCIAS (FORMATO IEEE)
+
+[1] World Health Organization, “Ambient (outdoor) air pollution,” 2024.  
+
+[2] D. Hanes, G. Salgueiro, P. Grossetete, R. Barton, J. Henry, *IoT Fundamentals: Networking Technologies, Protocols, and Use Cases for the Internet of Things*, Cisco Press, 2017.  
+
+[3] OASIS, “MQTT Version 3.1.1,” 2014. [Online]. Available: http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html  
+
+[4] IEEE, “IEEE Standard for an Architectural Framework for the Internet of Things (IoT),” IEEE Std 2413-2019.
