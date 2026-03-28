@@ -186,4 +186,4 @@ Se utilizó la herramienta ChatGPT de OpenAI como apoyo para la estructuración 
 
 ## SESIÓN DE ACTA
 Acta completa del proyecto:  
-[Ver acta en PDF](PEGA_AQUI_EL_LINK)https://github.com/juanitapasu/Reinforcement-Activity-2.2/blob/main/IOT%20Acta%20de%20Reunion%20V2.pdf
+[Ver acta en PDF]https://github.com/juanitapasu/Reinforcement-Activity-2.2/blob/main/IOT%20Acta%20de%20Reunion%20V2.pdf
