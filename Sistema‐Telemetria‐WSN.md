@@ -105,6 +105,8 @@ Donde:
 
 ### 3.1 Topología de Red
 
+Figura 1. Topología del sistema IoT implementado en Cisco Packet Tracer.
+
 <img width="1612" height="688" alt="image" src="https://github.com/user-attachments/assets/c0332b5f-b09f-4635-8603-ac02b69208c1" />
 
 
@@ -115,8 +117,6 @@ Donde:
 | Dispositivo | IP | Función |
 |------------|----|--------|
 | Server | 192.168.1.10 | Broker MQTT |
-
-
 | Gateway | 192.168.1.1 | Acceso IoT |
 | Laptop | 192.168.1.11 | Subscriber |
 | MCU | 192.168.1.12 | Publisher |
@@ -175,5 +175,11 @@ El sistema demuestra que:
 
 [2] D. Hanes, G. Salgueiro, P. Grossetete, R. Barton, J. Henry, *IoT Fundamentals: Networking Technologies, Protocols, and Use Cases for the Internet of Things*, Cisco Press, 2017.  
 
-[3] OASIS, “MQTT Version 3.1.1,” 2014. [Online]. 
+[3] OASIS, “MQTT Version 3.1.1,” 2014. [Online]. Available: http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
 [4] IEEE, “IEEE Standard for an Architectural Framework for the Internet of Things (IoT),” IEEE Std 2413-2019.
+[5] OpenAI, “ChatGPT (modelo GPT-5.3),” 2026. [Online]. Available: https://chat.openai.com/
+
+
+## 8. USO DE HERRAMIENTAS DE IA
+
+Se utilizó la herramienta ChatGPT de OpenAI como apoyo para la estructuración del documento, redacción técnica y organización del contenido, sin afectar el desarrollo conceptual del proyecto.
