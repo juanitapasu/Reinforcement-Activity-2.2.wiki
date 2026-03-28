@@ -81,7 +81,12 @@ El sistema opera de la siguiente manera:
 
 Ejemplo de tópico MQTT:
 
+air/pm25/nodo1
 
+Donde:
+- air → tipo de sistema
+- pm25 → variable medida
+- nodo1 → dispositivo que envía los datos
 
 
 ---
@@ -100,7 +105,9 @@ Ejemplo de tópico MQTT:
 
 ### 3.1 Topología de Red
 
-> **Nota:** Insertar aquí la imagen de la simulación de Packet Tracer.
+![alt](url)
+<img width="1612" height="688" alt="image" src="https://github.com/user-attachments/assets/c0332b5f-b09f-4635-8603-ac02b69208c1" />
+
 
 ---
 
@@ -109,6 +116,8 @@ Ejemplo de tópico MQTT:
 | Dispositivo | IP | Función |
 |------------|----|--------|
 | Server | 192.168.1.10 | Broker MQTT |
+
+
 | Gateway | 192.168.1.1 | Acceso IoT |
 | Laptop | 192.168.1.11 | Subscriber |
 | MCU | 192.168.1.12 | Publisher |
@@ -161,12 +170,11 @@ El sistema demuestra que:
 
 ---
 
-## 7. REFERENCIAS (FORMATO IEEE)
+## 7. REFERENCIAS 
 
 [1] World Health Organization, “Ambient (outdoor) air pollution,” 2024.  
 
 [2] D. Hanes, G. Salgueiro, P. Grossetete, R. Barton, J. Henry, *IoT Fundamentals: Networking Technologies, Protocols, and Use Cases for the Internet of Things*, Cisco Press, 2017.  
 
-[3] OASIS, “MQTT Version 3.1.1,” 2014. [Online]. Available: http://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html  
-
+[3] OASIS, “MQTT Version 3.1.1,” 2014. [Online]. 
 [4] IEEE, “IEEE Standard for an Architectural Framework for the Internet of Things (IoT),” IEEE Std 2413-2019.
