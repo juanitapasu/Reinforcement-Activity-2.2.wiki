@@ -105,7 +105,6 @@ Donde:
 
 ### 3.1 Topología de Red
 
-![alt](url)
 <img width="1612" height="688" alt="image" src="https://github.com/user-attachments/assets/c0332b5f-b09f-4635-8603-ac02b69208c1" />
 
 
