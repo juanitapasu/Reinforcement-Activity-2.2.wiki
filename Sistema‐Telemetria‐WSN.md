@@ -183,3 +183,7 @@ El sistema demuestra que:
 ## 8. USO DE HERRAMIENTAS DE IA
 
 Se utilizó la herramienta ChatGPT de OpenAI como apoyo para la estructuración del documento, redacción técnica y organización del contenido, sin afectar el desarrollo conceptual del proyecto.
+
+## SESIÓN DE ACTA
+Acta completa del proyecto:  
+[Ver acta en PDF](PEGA_AQUI_EL_LINK)https://github.com/juanitapasu/Reinforcement-Activity-2.2/blob/main/IOT%20Acta%20de%20Reunion%20V2.pdf
